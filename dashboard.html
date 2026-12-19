@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Service Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="dash-brand" href="index.html"><span>V</span><b>VERDE<small>SERVICE DESK</small></b></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="side-link" href="#tables">▤ &nbsp; Table plan</a>
+    <a class="side-link" href="#orders">☷ &nbsp; Orders</a>
+    <a class="side-link" href="#team">♙ &nbsp; Team</a>
+    <div class="sidebar-bottom"><div class="avatar">VM</div><div><b>VERDE Manager</b><small>Demo account</small></div></div>
+  </aside>
+  <main class="dashboard">
+    <header class="dash-header"><div><p class="overline">THURSDAY SERVICE · VERDE</p><h1>Good afternoon.</h1></div><div class="header-actions"><span class="live-dot">● LIVE DEMO</span><a href="index.html">View website ↗</a></div></header>
+    <section class="stats" id="overview">
+      <article class="stat-card"><span>ACTIVE ORDERS</span><b id="activeOrders">0</b><small>Orders not yet completed</small></article>
+      <article class="stat-card"><span>OCCUPIED TABLES</span><b id="occupiedTables">0 / 12</b><small id="availableTables">12 tables available</small></article>
+      <article class="stat-card"><span>GUESTS TODAY</span><b id="guestCount">0</b><small>Based on current demo orders</small></article>
+      <article class="stat-card"><span>TABLE TURNOVER</span><b id="turnover">0.0×</b><small>Completed table services / 12</small></article>
+    </section>
+
+    <section class="panel" id="tables">
+      <div class="panel-heading"><div><p class="overline">FLOOR MANAGEMENT</p><h2>Table plan</h2></div><div class="legend"><span><i class="free"></i> Available</span><span><i class="busy"></i> Occupied</span></div></div>
+      <div class="table-grid" id="tableGrid"></div>
+      <p class="hint">Select a table to change its status or start a new order. Changes are saved in this browser.</p>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel" id="orders">
+        <div class="panel-heading"><div><p class="overline">KITCHEN & FLOOR</p><h2>Recent orders</h2></div><button class="small-button" id="newOrderBtn">+ New order</button></div>
+        <div class="orders-list" id="ordersList"><p class="empty-state">No orders yet. Create your first demo order.</p></div>
+      </section>
+      <section class="panel" id="team">
+        <div class="panel-heading"><div><p class="overline">ON THE FLOOR</p><h2>Team today</h2></div><span class="team-count">4 on duty</span></div>
+        <div class="team-list">
+          <div class="team-member"><span class="person-avatar">AK</span><div><b>Alex Kim</b><small>Floor manager</small></div><em>On duty</em></div>
+          <div class="team-member"><span class="person-avatar">JM</span><div><b>Jamie Moore</b><small>Section A · Server</small></div><em>On duty</em></div>
+          <div class="team-member"><span class="person-avatar">SD</span><div><b>Sam Deniz</b><small>Section B · Server</small></div><em>On duty</em></div>
+          <div class="team-member"><span class="person-avatar">ER</span><div><b>Emre Reed</b><small>Kitchen · Chef</small></div><em>On duty</em></div>
+        </div>
+        <p class="hint">Sample staff roster for the project concept.</p>
+      </section>
+    </section>
+    <footer class="dash-footer">VERDE SERVICE MANAGEMENT · FRONT-END DEMONSTRATION · <a href="index.html">Back to website</a></footer>
+  </main>
+
+  <dialog id="orderDialog">
+    <form id="orderForm" class="dialog-form">
+      <div class="dialog-head"><div><p class="overline">NEW SERVICE</p><h2>Create an order</h2></div><button type="button" class="close-dialog" id="closeDialog">×</button></div>
+      <label>Table<select id="orderTable" required></select></label>
+      <label>Guest name<input id="guestName" placeholder="e.g. Taylor" required></label>
+      <label>Menu item<select id="menuItem"><option value="Harvest Bowl|320">Harvest Bowl — ₺320</option><option value="Garden Plate|360">Garden Plate — ₺360</option><option value="Green Market Soup|220">Green Market Soup — ₺220</option><option value="Citrus Garden Salad|260">Citrus Garden Salad — ₺260</option><option value="Orchard Panna Cotta|190">Orchard Panna Cotta — ₺190</option><option value="Herbal Garden Cooler|150">Herbal Garden Cooler — ₺150</option></select></label>
+      <label>Quantity<input id="quantity" type="number" min="1" max="20" value="1" required></label>
+      <button class="primary-button" type="submit">Add order</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
